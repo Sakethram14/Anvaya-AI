@@ -1,0 +1,98 @@
+{
+  "set": "test",
+  "final (batch + incremental late batch)": {
+    "precision": 0.9903,
+    "recall": 0.9894,
+    "f1": 0.9899,
+    "tp": 63101,
+    "fp": 616,
+    "fn": 674,
+    "records": 42843,
+    "pred_entities": 16627,
+    "true_entities": 16471,
+    "bcubed_precision": 0.9948,
+    "bcubed_recall": 0.9915,
+    "bcubed_f1": 0.9931,
+    "entity_accuracy": 0.969
+  },
+  "full batch rerun (comparison)": {
+    "precision": 0.9905,
+    "recall": 0.9906,
+    "f1": 0.9906,
+    "tp": 63176,
+    "fp": 604,
+    "fn": 599,
+    "records": 42843,
+    "pred_entities": 16602,
+    "true_entities": 16471,
+    "bcubed_precision": 0.9948,
+    "bcubed_recall": 0.9923,
+    "bcubed_f1": 0.9936,
+    "entity_accuracy": 0.9699
+  },
+  "rule baseline + connected components": {
+    "precision": 0.9654,
+    "recall": 0.8623,
+    "f1": 0.9109,
+    "tp": 54992,
+    "fp": 1972,
+    "fn": 8783,
+    "records": 42843,
+    "pred_entities": 19614,
+    "true_entities": 16471,
+    "bcubed_precision": 0.9901,
+    "bcubed_recall": 0.9004,
+    "bcubed_f1": 0.9431,
+    "entity_accuracy": 0.8092
+  },
+  "final + oracle reviewer on the review queue": {
+    "precision": 0.9883,
+    "recall": 0.9964,
+    "f1": 0.9923,
+    "tp": 63544,
+    "fp": 750,
+    "fn": 231,
+    "records": 42843,
+    "pred_entities": 16461,
+    "true_entities": 16471,
+    "bcubed_precision": 0.9942,
+    "bcubed_recall": 0.9966,
+    "bcubed_f1": 0.9954,
+    "entity_accuracy": 0.9774
+  },
+  "review_queue": {
+    "items": 1247,
+    "share_of_records": 0.0291,
+    "true_match_share": 0.1644,
+    "by_reason": {
+      "another strong entity: possible duplicate entities": {
+        "size": 83,
+        "mean": 0.482
+      },
+      "birth years disagree": {
+        "size": 14,
+        "mean": 0.071
+      },
+      "dates of birth disagree": {
+        "size": 329,
+        "mean": 0.106
+      },
+      "insurance numbers disagree": {
+        "size": 32,
+        "mean": 0.219
+      },
+      "known genders differ": {
+        "size": 20,
+        "mean": 0.0
+      },
+      "possible twins: same date of birth, different given name": {
+        "size": 59,
+        "mean": 0.441
+      },
+      "score in review band": {
+        "size": 710,
+        "mean": 0.135
+      }
+    }
+  }
+}

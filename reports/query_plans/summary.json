@@ -1,0 +1,125 @@
+{
+  "tables": [
+    {
+      "relname": "blocking_keys",
+      "n_live_tup": 2107881
+    },
+    {
+      "relname": "entity_links",
+      "n_live_tup": 209347
+    },
+    {
+      "relname": "normalized_records",
+      "n_live_tup": 209347
+    }
+  ],
+  "results": [
+    {
+      "index": "bk_lookup",
+      "param": "common",
+      "adopted": true,
+      "before_ms": 28.416,
+      "after_ms": 0.017,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Index Only Scan"
+      ],
+      "before_buffers": 15468,
+      "after_buffers": 5
+    },
+    {
+      "index": "bk_lookup",
+      "param": "rare",
+      "adopted": true,
+      "before_ms": 27.42,
+      "after_ms": 0.006,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Index Only Scan"
+      ],
+      "before_buffers": 15468,
+      "after_buffers": 4
+    },
+    {
+      "index": "nr_name_trgm",
+      "param": "common",
+      "adopted": true,
+      "before_ms": 82.194,
+      "after_ms": 45.911,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan"
+      ],
+      "before_buffers": 4771,
+      "after_buffers": 4747
+    },
+    {
+      "index": "nr_name_trgm",
+      "param": "rare",
+      "adopted": true,
+      "before_ms": 96.198,
+      "after_ms": 11.578,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan"
+      ],
+      "before_buffers": 4771,
+      "after_buffers": 2280
+    },
+    {
+      "index": "el_entity",
+      "param": "common",
+      "adopted": true,
+      "before_ms": 6.161,
+      "after_ms": 0.007,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Index Scan"
+      ],
+      "before_buffers": 1957,
+      "after_buffers": 4
+    },
+    {
+      "index": "el_entity",
+      "param": "rare",
+      "adopted": true,
+      "before_ms": 6.416,
+      "after_ms": 0.005,
+      "before_nodes": [
+        "Parallel Seq Scan"
+      ],
+      "after_nodes": [
+        "Index Scan"
+      ],
+      "before_buffers": 1957,
+      "after_buffers": 4
+    },
+    {
+      "index": "rq_pending",
+      "param": "first_page",
+      "adopted": true,
+      "before_ms": 1.211,
+      "after_ms": 0.013,
+      "before_nodes": [
+        "Seq Scan"
+      ],
+      "after_nodes": [
+        "Index Scan"
+      ],
+      "before_buffers": 91,
+      "after_buffers": 3
+    }
+  ]
+}

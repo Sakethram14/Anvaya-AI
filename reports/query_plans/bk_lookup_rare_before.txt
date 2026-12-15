@@ -1,0 +1,13 @@
+-- SELECT record_id FROM blocking_keys WHERE key_type = %s AND key_value = ANY(%s)
+-- params: ('phone', ['6000269696'])
+
+Gather  (cost=1000.00..28544.70 rows=3 width=9) (actual time=1.118..27.408 rows=2 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=1143 read=14325
+  ->  Parallel Seq Scan on blocking_keys  (cost=0.00..27544.40 rows=1 width=9) (actual time=16.230..24.493 rows=1 loops=3)
+        Filter: ((key_value = ANY ('{6000269696}'::text[])) AND (key_type = 'phone'::text))
+        Rows Removed by Filter: 702626
+        Buffers: shared hit=1143 read=14325
+Planning Time: 0.036 ms
+Execution Time: 27.420 ms

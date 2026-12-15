@@ -1,0 +1,49 @@
+{
+  "blocking_dev_train": {
+    "records": 15752,
+    "key_rows": 125405,
+    "oversized_blocks": 214,
+    "refined_sub_blocks": 21,
+    "pairs": 222979,
+    "all_pairs": 124054876,
+    "reduction_ratio": 0.9982,
+    "true_pairs": 23823,
+    "found": 23642,
+    "blocking_recall": 0.9924
+  },
+  "blocking_dev_val": {
+    "records": 5253,
+    "key_rows": 41814,
+    "oversized_blocks": 22,
+    "refined_sub_blocks": 0,
+    "pairs": 38633,
+    "all_pairs": 13794378,
+    "reduction_ratio": 0.9972,
+    "true_pairs": 7719,
+    "found": 7672,
+    "blocking_recall": 0.9939
+  },
+  "rule_pairs_dev_val": {
+    "precision": 0.997,
+    "recall": 0.7256,
+    "f1": 0.8399,
+    "tp": 5567,
+    "fp": 17,
+    "fn": 2105
+  },
+  "rule_clusters_dev_val": {
+    "precision": 0.9881,
+    "recall": 0.8531,
+    "f1": 0.9157,
+    "tp": 6585,
+    "fp": 79,
+    "fn": 1134,
+    "records": 5253,
+    "pred_entities": 2442,
+    "true_entities": 2048,
+    "bcubed_precision": 0.9952,
+    "bcubed_recall": 0.8978,
+    "bcubed_f1": 0.944,
+    "entity_accuracy": 0.8135
+  }
+}

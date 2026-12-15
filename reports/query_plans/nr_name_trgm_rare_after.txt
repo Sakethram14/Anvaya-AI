@@ -1,0 +1,21 @@
+-- SELECT record_id, similarity(full_name_norm, %s) AS s FROM normalized_records WHERE full_name_norm %% %s ORDER BY s DESC, record_id LIMIT 50
+-- params: ('a abhishek chandra', 'a abhishek chandra')
+
+Limit  (cost=3830.29..3830.41 rows=50 width=13) (actual time=11.561..11.566 rows=50 loops=1)
+  Buffers: shared hit=2280
+  ->  Sort  (cost=3830.29..3834.96 rows=1870 width=13) (actual time=11.561..11.563 rows=50 loops=1)
+        Sort Key: (similarity(full_name_norm, 'a abhishek chandra'::text)) DESC, record_id
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=2280
+        ->  Bitmap Heap Scan on normalized_records  (cost=203.23..3768.17 rows=1870 width=13) (actual time=4.140..11.351 rows=1662 loops=1)
+              Recheck Cond: (full_name_norm % 'a abhishek chandra'::text)
+              Rows Removed by Index Recheck: 1259
+              Heap Blocks: exact=2196
+              Buffers: shared hit=2280
+              ->  Bitmap Index Scan on nr_name_trgm  (cost=0.00..202.76 rows=1870 width=0) (actual time=3.958..3.958 rows=2921 loops=1)
+                    Index Cond: (full_name_norm % 'a abhishek chandra'::text)
+                    Buffers: shared hit=84
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.296 ms
+Execution Time: 11.578 ms

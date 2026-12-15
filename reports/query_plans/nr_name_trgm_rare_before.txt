@@ -1,0 +1,21 @@
+-- SELECT record_id, similarity(full_name_norm, %s) AS s FROM normalized_records WHERE full_name_norm %% %s ORDER BY s DESC, record_id LIMIT 50
+-- params: ('a abhishek chandra', 'a abhishek chandra')
+
+Limit  (cost=6827.06..6832.89 rows=50 width=13) (actual time=93.835..96.182 rows=50 loops=1)
+  Buffers: shared hit=4771
+  ->  Gather Merge  (cost=6827.06..7190.85 rows=3118 width=13) (actual time=93.833..96.176 rows=50 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=4771
+        ->  Sort  (cost=5827.04..5830.93 rows=1559 width=13) (actual time=92.103..92.105 rows=39 loops=3)
+              Sort Key: (similarity(full_name_norm, 'a abhishek chandra'::text)) DESC, record_id
+              Sort Method: top-N heapsort  Memory: 28kB
+              Buffers: shared hit=4771
+              Worker 0:  Sort Method: top-N heapsort  Memory: 28kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 28kB
+              ->  Parallel Seq Scan on normalized_records  (cost=0.00..5775.25 rows=1559 width=13) (actual time=0.249..91.917 rows=554 loops=3)
+                    Filter: (full_name_norm % 'a abhishek chandra'::text)
+                    Rows Removed by Filter: 69228
+                    Buffers: shared hit=4681
+Planning Time: 0.331 ms
+Execution Time: 96.198 ms

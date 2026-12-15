@@ -1,0 +1,39 @@
+{
+  "trained_on": "dev_train",
+  "thresholds_tuned_on": "dev_val",
+  "best_iteration": 234,
+  "precision_floor": 0.99,
+  "max_review_share": 0.01,
+  "band_precision_floor": 0.3,
+  "dev_val": {
+    "precision": 0.9964,
+    "recall": 0.9942,
+    "f1": 0.9953
+  },
+  "version": "lgbm_v2",
+  "features": [
+    "name_jw",
+    "token_set",
+    "best_token_avg",
+    "min_best_token",
+    "phon_overlap",
+    "initials_compat",
+    "nickname_match",
+    "dob_exact",
+    "dob_swap",
+    "dob_diff_days",
+    "dob_placeholder_any",
+    "year_diff",
+    "phone_exact",
+    "addr_sim",
+    "pin_match",
+    "ins_dist",
+    "gender_agree",
+    "missing_count",
+    "email_exact",
+    "shared_token_idf",
+    "name_commonness"
+  ],
+  "t_merge": 0.65,
+  "t_review": 0.05
+}

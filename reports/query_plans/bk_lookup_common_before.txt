@@ -1,0 +1,13 @@
+-- SELECT record_id FROM blocking_keys WHERE key_type = %s AND key_value = ANY(%s)
+-- params: ('phon_year', ['anjl|1983'])
+
+Gather  (cost=1000.00..28545.00 rows=6 width=9) (actual time=0.388..28.403 rows=100 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=855 read=14613
+  ->  Parallel Seq Scan on blocking_keys  (cost=0.00..27544.40 rows=2 width=9) (actual time=0.722..25.681 rows=33 loops=3)
+        Filter: ((key_value = ANY ('{anjl|1983}'::text[])) AND (key_type = 'phon_year'::text))
+        Rows Removed by Filter: 702594
+        Buffers: shared hit=855 read=14613
+Planning Time: 0.039 ms
+Execution Time: 28.416 ms

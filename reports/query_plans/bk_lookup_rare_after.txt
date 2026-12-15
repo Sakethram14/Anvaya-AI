@@ -1,0 +1,9 @@
+-- SELECT record_id FROM blocking_keys WHERE key_type = %s AND key_value = ANY(%s)
+-- params: ('phone', ['6000269696'])
+
+Index Only Scan using bk_lookup on blocking_keys  (cost=0.43..4.49 rows=3 width=9) (actual time=0.003..0.004 rows=2 loops=1)
+  Index Cond: ((key_type = 'phone'::text) AND (key_value = ANY ('{6000269696}'::text[])))
+  Heap Fetches: 0
+  Buffers: shared hit=4
+Planning Time: 0.014 ms
+Execution Time: 0.006 ms

@@ -1,0 +1,28 @@
+{
+  "set": "test",
+  "model_version": "lgbm_v2",
+  "t_merge": 0.65,
+  "t_review": 0.05,
+  "records": 42843,
+  "base_records": 38559,
+  "late_records": 4284,
+  "batch_seconds": 34.81,
+  "incremental_seconds": 29.48,
+  "incremental_ms_per_record": 6.88,
+  "full_rerun_seconds": 43.23,
+  "late_actions": {
+    "attach": 3629,
+    "new_entity": 655
+  },
+  "review_queue": 1247,
+  "review_queue_share": 0.0291,
+  "blocking": {
+    "records": 38559,
+    "key_rows": 307764,
+    "oversized_blocks": 696,
+    "refined_sub_blocks": 350,
+    "pairs": 877907,
+    "all_pairs": 743378961,
+    "reduction_ratio": 0.9988190316836261
+  }
+}

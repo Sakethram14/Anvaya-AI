@@ -1,0 +1,8 @@
+-- SELECT record_id FROM entity_links WHERE entity_id = %s
+-- params: ('E-R0039642',)
+
+Index Scan using el_entity on entity_links  (cost=0.42..18.97 rows=4 width=9) (actual time=0.003..0.004 rows=16 loops=1)
+  Index Cond: (entity_id = 'E-R0039642'::text)
+  Buffers: shared hit=4
+Planning Time: 0.009 ms
+Execution Time: 0.007 ms

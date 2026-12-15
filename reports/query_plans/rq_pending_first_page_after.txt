@@ -1,0 +1,9 @@
+-- SELECT review_id, record_a, record_b, score, reason FROM review_queue WHERE status = 'pending' ORDER BY created_at, review_id LIMIT %s
+-- params: (50,)
+
+Limit  (cost=0.28..3.37 rows=50 width=63) (actual time=0.003..0.008 rows=50 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using rq_pending on review_queue  (cost=0.28..438.89 rows=7099 width=63) (actual time=0.002..0.006 rows=50 loops=1)
+        Buffers: shared hit=3
+Planning Time: 0.018 ms
+Execution Time: 0.013 ms

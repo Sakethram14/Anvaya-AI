@@ -1,0 +1,14 @@
+-- SELECT review_id, record_a, record_b, score, reason FROM review_queue WHERE status = 'pending' ORDER BY created_at, review_id LIMIT %s
+-- params: (50,)
+
+Limit  (cost=415.56..415.69 rows=50 width=63) (actual time=1.202..1.205 rows=50 loops=1)
+  Buffers: shared hit=91
+  ->  Sort  (cost=415.56..433.31 rows=7099 width=63) (actual time=1.202..1.203 rows=50 loops=1)
+        Sort Key: created_at, review_id
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=91
+        ->  Seq Scan on review_queue  (cost=0.00..179.74 rows=7099 width=63) (actual time=0.002..0.446 rows=7099 loops=1)
+              Filter: (status = 'pending'::text)
+              Buffers: shared hit=91
+Planning Time: 0.016 ms
+Execution Time: 1.211 ms

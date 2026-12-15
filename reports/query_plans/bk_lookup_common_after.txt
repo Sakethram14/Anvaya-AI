@@ -1,0 +1,9 @@
+-- SELECT record_id FROM blocking_keys WHERE key_type = %s AND key_value = ANY(%s)
+-- params: ('phon_year', ['anjl|1983'])
+
+Index Only Scan using bk_lookup on blocking_keys  (cost=0.43..4.55 rows=6 width=9) (actual time=0.007..0.012 rows=100 loops=1)
+  Index Cond: ((key_type = 'phon_year'::text) AND (key_value = ANY ('{anjl|1983}'::text[])))
+  Heap Fetches: 0
+  Buffers: shared hit=5
+Planning Time: 0.019 ms
+Execution Time: 0.017 ms

@@ -1,0 +1,22 @@
+{
+  "test": {
+    "late_records": 4284,
+    "seconds": 63.74,
+    "ms_per_record": 14.88,
+    "actions": {
+      "attach": 3643,
+      "new_entity": 641
+    },
+    "agreement_with_offline_incremental": 0.9911
+  },
+  "holdout": {
+    "late_records": 4100,
+    "seconds": 61.22,
+    "ms_per_record": 14.93,
+    "actions": {
+      "attach": 3502,
+      "new_entity": 598
+    },
+    "agreement_with_offline_incremental": 0.9854
+  }
+}

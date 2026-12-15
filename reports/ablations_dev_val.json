@@ -1,0 +1,143 @@
+{
+  "records": 5253,
+  "t_merge": 0.65,
+  "t_review": 0.05,
+  "blocking": {
+    "single_pass_phon_year": {
+      "pairs": 13151,
+      "blocking_recall": 0.786
+    },
+    "v1_six_passes_global_cap_100": {
+      "pairs": 28616,
+      "blocking_recall": 0.988
+    },
+    "multi_pass": {
+      "pairs": 38633,
+      "blocking_recall": 0.9939,
+      "reduction_ratio": 0.997199
+    }
+  },
+  "rule_baseline_connected_components": {
+    "precision": 0.9881,
+    "recall": 0.8531,
+    "f1": 0.9157,
+    "bcubed_f1": 0.944,
+    "entity_accuracy": 0.8135
+  },
+  "logistic_regression_conflict_aware_t0.5": {
+    "precision": 0.9934,
+    "recall": 0.9873,
+    "f1": 0.9903,
+    "bcubed_f1": 0.9918,
+    "entity_accuracy": 0.9634
+  },
+  "lightgbm_naive_components": {
+    "precision": 0.9752,
+    "recall": 0.9948,
+    "f1": 0.9849,
+    "bcubed_f1": 0.992,
+    "entity_accuracy": 0.9658
+  },
+  "lightgbm_conflict_aware": {
+    "precision": 0.9964,
+    "recall": 0.9942,
+    "f1": 0.9953,
+    "bcubed_f1": 0.9956,
+    "entity_accuracy": 0.9795,
+    "review_queue": 52
+  },
+  "lightgbm_conflict_aware_oracle_review": {
+    "precision": 0.995,
+    "recall": 0.9968,
+    "f1": 0.9959,
+    "bcubed_f1": 0.9969,
+    "entity_accuracy": 0.9854
+  },
+  "twin_separation": {
+    "naive": {
+      "twin_pairs": 294,
+      "kept_apart": 0.7959183673469388
+    },
+    "conflict_aware": {
+      "twin_pairs": 294,
+      "kept_apart": 0.9591836734693877
+    }
+  },
+  "incremental_vs_full_batch": {
+    "late_records": 497,
+    "incremental": {
+      "precision": 0.9964,
+      "recall": 0.9942,
+      "f1": 0.9953,
+      "bcubed_f1": 0.9956,
+      "entity_accuracy": 0.9795,
+      "seconds_for_late_batch": 2.19
+    },
+    "full_rerun": {
+      "precision": 0.9964,
+      "recall": 0.9942,
+      "f1": 0.9953,
+      "bcubed_f1": 0.9956,
+      "entity_accuracy": 0.9795,
+      "seconds_for_full_rerun": 1.68
+    },
+    "late_actions": {
+      "attach": 430,
+      "new_entity": 67
+    }
+  },
+  "fifth_source_effect_on_base_records": {
+    "without_fifth_source": {
+      "precision": 0.9964,
+      "recall": 0.9941,
+      "f1": 0.9952,
+      "bcubed_f1": 0.9956,
+      "entity_accuracy": 0.98
+    },
+    "with_fifth_source": {
+      "precision": 0.9964,
+      "recall": 0.9941,
+      "f1": 0.9952,
+      "bcubed_f1": 0.9956,
+      "entity_accuracy": 0.98
+    },
+    "fifth_source_records": 226
+  },
+  "within_source_pairs_f1": {
+    "hospital": {
+      "precision": 0.9988,
+      "recall": 1.0,
+      "f1": 0.9994,
+      "bcubed_f1": 0.9997,
+      "entity_accuracy": 0.9983
+    },
+    "clinic": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "bcubed_f1": 1.0,
+      "entity_accuracy": 1.0
+    },
+    "lab": {
+      "precision": 0.9918,
+      "recall": 0.9972,
+      "f1": 0.9945,
+      "bcubed_f1": 0.9989,
+      "entity_accuracy": 0.9964
+    },
+    "pharmacy": {
+      "precision": 0.9831,
+      "recall": 0.9708,
+      "f1": 0.9769,
+      "bcubed_f1": 0.9946,
+      "entity_accuracy": 0.9842
+    },
+    "tpa": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "bcubed_f1": 1.0,
+      "entity_accuracy": 1.0
+    }
+  }
+}

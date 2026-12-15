@@ -1,0 +1,13 @@
+-- SELECT record_id FROM entity_links WHERE entity_id = %s
+-- params: ('E-R0000006',)
+
+Gather  (cost=1000.00..4496.72 rows=4 width=9) (actual time=0.834..6.408 rows=1 loops=1)
+  Workers Planned: 1
+  Workers Launched: 1
+  Buffers: shared hit=1957
+  ->  Parallel Seq Scan on entity_links  (cost=0.00..3496.32 rows=2 width=9) (actual time=1.786..3.911 rows=0 loops=2)
+        Filter: (entity_id = 'E-R0000006'::text)
+        Rows Removed by Filter: 104673
+        Buffers: shared hit=1957
+Planning Time: 0.035 ms
+Execution Time: 6.416 ms

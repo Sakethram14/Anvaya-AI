@@ -1,0 +1,21 @@
+-- SELECT record_id, similarity(full_name_norm, %s) AS s FROM normalized_records WHERE full_name_norm %% %s ORDER BY s DESC, record_id LIMIT 50
+-- params: ('pooja sharma', 'pooja sharma')
+
+Limit  (cost=5674.24..5674.37 rows=50 width=13) (actual time=45.890..45.895 rows=50 loops=1)
+  Buffers: shared hit=4747
+  ->  Sort  (cost=5674.24..5714.06 rows=15925 width=13) (actual time=45.889..45.891 rows=50 loops=1)
+        Sort Key: (similarity(full_name_norm, 'pooja sharma'::text)) DESC, record_id
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=4747
+        ->  Bitmap Heap Scan on normalized_records  (cost=225.35..5145.23 rows=15925 width=13) (actual time=6.534..44.353 rows=17273 loops=1)
+              Recheck Cond: (full_name_norm % 'pooja sharma'::text)
+              Rows Removed by Index Recheck: 4213
+              Heap Blocks: exact=4642
+              Buffers: shared hit=4747
+              ->  Bitmap Index Scan on nr_name_trgm  (cost=0.00..221.37 rows=15925 width=0) (actual time=6.149..6.149 rows=21486 loops=1)
+                    Index Cond: (full_name_norm % 'pooja sharma'::text)
+                    Buffers: shared hit=105
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.289 ms
+Execution Time: 45.911 ms
