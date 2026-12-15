@@ -1,0 +1,21 @@
+[project]
+name = "anvaya-ai"
+version = "1.0.0"
+description = "Patient record matching (entity resolution) across healthcare source systems"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B008"]  # FastAPI dependency injection uses Depends() defaults by design
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "db: needs a reachable PostgreSQL (DATABASE_URL); skipped otherwise",
+    "data: needs the generated dataset (python -m scripts.generate_data); skipped otherwise",
+]

@@ -1,0 +1,12 @@
+# Runtime dependencies (pinned). Wheels checked for Python 3.11 and 3.12.
+# numpy and pandas versions also fix the generated data bytes (see data/MANIFEST.sha256).
+numpy==2.4.4
+pandas==3.0.5
+lightgbm==4.7.0
+rapidfuzz==3.14.7
+scikit-learn==1.9.1
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4
+fastapi==0.168.1
+uvicorn==0.54.0
+pydantic==2.13.5

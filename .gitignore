@@ -1,0 +1,18 @@
+# generated data is recreated by scripts (python -m scripts.generate_data); only the manifest is committed
+data/*
+!data/MANIFEST.sha256
+!data/README.md
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+# frontend
+node_modules/
+frontend/dist/
+*.local
+.env.*
+!.env.example
