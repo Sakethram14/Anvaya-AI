@@ -1,0 +1,472 @@
+{
+  "final (batch + incremental late batch)": {
+    "precision": 0.9919,
+    "recall": 0.9875,
+    "f1": 0.9897,
+    "tp": 62981,
+    "fp": 512,
+    "fn": 794,
+    "records": 42843,
+    "pred_entities": 16720,
+    "true_entities": 16471
+  },
+  "full batch rerun (comparison)": {
+    "precision": 0.9922,
+    "recall": 0.9891,
+    "f1": 0.9907,
+    "tp": 63079,
+    "fp": 493,
+    "fn": 696,
+    "records": 42843,
+    "pred_entities": 16688,
+    "true_entities": 16471
+  },
+  "rule baseline + connected components": {
+    "precision": 0.9654,
+    "recall": 0.8622,
+    "f1": 0.9109,
+    "tp": 54986,
+    "fp": 1972,
+    "fn": 8789,
+    "records": 42843,
+    "pred_entities": 19615,
+    "true_entities": 16471
+  },
+  "final + oracle reviewer on the review queue": {
+    "precision": 0.9899,
+    "recall": 0.9959,
+    "f1": 0.9929,
+    "tp": 63511,
+    "fp": 645,
+    "fn": 264,
+    "records": 42843,
+    "pred_entities": 16506,
+    "true_entities": 16471
+  },
+  "review_queue": {
+    "items": 1884,
+    "true_match_share": 0.2144,
+    "by_reason": {
+      "another strong entity: possible duplicate entities": {
+        "size": 74,
+        "mean": 0.676
+      },
+      "birth years disagree": {
+        "size": 12,
+        "mean": 0.083
+      },
+      "dates of birth disagree": {
+        "size": 284,
+        "mean": 0.141
+      },
+      "insurance numbers disagree": {
+        "size": 33,
+        "mean": 0.455
+      },
+      "known genders differ": {
+        "size": 45,
+        "mean": 0.022
+      },
+      "possible twins: same date of birth, different given name": {
+        "size": 146,
+        "mean": 0.616
+      },
+      "score in review band": {
+        "size": 1290,
+        "mean": 0.16
+      }
+    }
+  },
+  "error_analysis": {
+    "false_merges": {
+      "pairs": 512,
+      "by_source_pair": {
+        "hospital / lab": 76,
+        "clinic / hospital": 71,
+        "hospital / pharmacy": 67,
+        "clinic / lab": 50,
+        "clinic / pharmacy": 42,
+        "pharmacy / pharmacy": 40,
+        "hospital / hospital": 39,
+        "lab / lab": 37,
+        "lab / pharmacy": 29,
+        "clinic / clinic": 28,
+        "hospital / tpa": 12,
+        "pharmacy / tpa": 10,
+        "clinic / tpa": 6,
+        "lab / tpa": 4,
+        "tpa / tpa": 1
+      },
+      "by_field_difference": {
+        "name_differs": 451,
+        "dob_missing": 307,
+        "phone_differs": 238,
+        "phone_missing": 176,
+        "pincode_differs": 143,
+        "dob_differs": 78,
+        "insurance_differs": 44
+      },
+      "by_noise_tag": {
+        "dob_missing": 257,
+        "initials": 247,
+        "pin_missing": 197,
+        "phone_missing": 196,
+        "addr_abbrev": 180,
+        "gender_missing": 151,
+        "translit": 140,
+        "old_address": 135,
+        "city_old_name": 121,
+        "char_del": 92,
+        "old_phone": 92,
+        "age_only": 92
+      },
+      "examples": [
+        {
+          "a": "anania bai mukherjee",
+          "b": "ananya mukherjee",
+          "a_dob": "2005-01-31",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "clinic",
+          "score": 0.048,
+          "noise": [
+            "translit",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "mukherjee ananya",
+          "b": "ananya mukherjee",
+          "a_dob": "2005-01-31",
+          "b_dob": "None",
+          "a_source": "clinic",
+          "b_source": "clinic",
+          "score": 0.909,
+          "noise": [
+            "swap_name|addr_abbrev|pin_missing",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "anania mukherjee",
+          "b": "ananya mukherjee",
+          "a_dob": "None",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "clinic",
+          "score": 0.028,
+          "noise": [
+            "translit|dob_missing",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "ananya mukherjee",
+          "b": "ananya mukherjee",
+          "a_dob": "2005-01-31",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "clinic",
+          "score": 0.032,
+          "noise": [
+            "phone_missing|addr_abbrev",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "ananya mukherjee",
+          "b": "ananya mukherjee",
+          "a_dob": "2005-01-31",
+          "b_dob": "None",
+          "a_source": "pharmacy",
+          "b_source": "clinic",
+          "score": 0.008,
+          "noise": [
+            "phone_missing|gender_missing|addr_abbrev|pin_missing",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "a bai mukherjee",
+          "b": "ananya mukherjee",
+          "a_dob": "2005-01-31",
+          "b_dob": "None",
+          "a_source": "clinic",
+          "b_source": "clinic",
+          "score": null,
+          "noise": [
+            "initials|phone_missing",
+            "dob_missing|phone_missing|addr_abbrev"
+          ]
+        },
+        {
+          "a": "ananya mukherjee",
+          "b": "ananya bai m",
+          "a_dob": "None",
+          "b_dob": "2005-01-31",
+          "a_source": "clinic",
+          "b_source": "hospital",
+          "score": null,
+          "noise": [
+            "dob_missing|phone_missing|addr_abbrev",
+            "initials"
+          ]
+        },
+        {
+          "a": "ananya mukherjee",
+          "b": "ananya bai mukherjee",
+          "a_dob": "None",
+          "b_dob": "2005-01-31",
+          "a_source": "clinic",
+          "b_source": "hospital",
+          "score": 0.865,
+          "noise": [
+            "dob_missing|phone_missing|addr_abbrev",
+            "pin_missing"
+          ]
+        },
+        {
+          "a": "ananya mukherjee",
+          "b": "anania mukherjee",
+          "a_dob": "None",
+          "b_dob": "2005-01-28",
+          "a_source": "clinic",
+          "b_source": "hospital",
+          "score": 0.028,
+          "noise": [
+            "dob_missing|phone_missing|addr_abbrev",
+            "translit|dob_typo"
+          ]
+        },
+        {
+          "a": "s mukherjee",
+          "b": "sanjay mukherjee",
+          "a_dob": "1995-06-21",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "lab",
+          "score": 0.891,
+          "noise": [
+            "initials",
+            "dob_missing|city_old_name"
+          ]
+        }
+      ]
+    },
+    "missed_links": {
+      "pairs": 794,
+      "by_source_pair": {
+        "hospital / pharmacy": 125,
+        "lab / pharmacy": 125,
+        "clinic / pharmacy": 109,
+        "hospital / lab": 81,
+        "clinic / hospital": 69,
+        "clinic / lab": 58,
+        "pharmacy / pharmacy": 54,
+        "lab / lab": 40,
+        "clinic / clinic": 37,
+        "pharmacy / tpa": 31,
+        "hospital / hospital": 26,
+        "hospital / tpa": 17,
+        "clinic / tpa": 11,
+        "lab / tpa": 11
+      },
+      "by_field_difference": {
+        "name_differs": 655,
+        "dob_missing": 523,
+        "phone_missing": 426,
+        "phone_differs": 227,
+        "pincode_differs": 125,
+        "dob_differs": 117,
+        "insurance_differs": 15
+      },
+      "by_noise_tag": {
+        "pin_missing": 500,
+        "phone_missing": 478,
+        "dob_missing": 420,
+        "initials": 399,
+        "translit": 308,
+        "old_address": 305,
+        "old_phone": 301,
+        "address_missing": 274,
+        "gender_missing": 268,
+        "city_old_name": 234,
+        "addr_abbrev": 214,
+        "char_del": 174
+      },
+      "by_cause": {
+        "not a blocking candidate": 253,
+        "review: score in review band": 206,
+        "scored below merge threshold": 128,
+        "review: possible twins: same date of birth, different given name": 90,
+        "review: another strong entity: possible duplicate entities": 50,
+        "review: dates of birth disagree": 37,
+        "review: insurance numbers disagree": 15,
+        "blocked by a conflicting cluster member": 13,
+        "review: known genders differ": 1,
+        "review: birth years disagree": 1
+      },
+      "examples": [
+        {
+          "a": "lakshmi rani gayathri",
+          "b": "gayahri lakshmi",
+          "a_dob": "1995-02-21",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "clinic",
+          "score": 0.83,
+          "noise": [
+            "swap_name|city_old_name|addr_abbrev",
+            "old_address|char_del|dob_missing"
+          ]
+        },
+        {
+          "a": "gayahri lakshmi",
+          "b": "gayathri lakshmi",
+          "a_dob": "None",
+          "b_dob": "1995-02-21",
+          "a_source": "clinic",
+          "b_source": "hospital",
+          "score": null,
+          "noise": [
+            "old_address|char_del|dob_missing",
+            "old_address|old_phone|city_old_name|pin_missing"
+          ]
+        },
+        {
+          "a": "rahul banerjee",
+          "b": "rahul b",
+          "a_dob": "2017-10-24",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "pharmacy",
+          "score": null,
+          "noise": [
+            "old_address|phone_missing|city_old_name",
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing"
+          ]
+        },
+        {
+          "a": "rahul banerji",
+          "b": "rahul b",
+          "a_dob": "2017-10-24",
+          "b_dob": "None",
+          "a_source": "clinic",
+          "b_source": "pharmacy",
+          "score": null,
+          "noise": [
+            "old_address|translit",
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing"
+          ]
+        },
+        {
+          "a": "rahl banerjee",
+          "b": "rahul b",
+          "a_dob": "2017-10-24",
+          "b_dob": "None",
+          "a_source": "pharmacy",
+          "b_source": "pharmacy",
+          "score": null,
+          "noise": [
+            "old_address|char_del|city_old_name|addr_abbrev|pin_missing",
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing"
+          ]
+        },
+        {
+          "a": "rhul b",
+          "b": "rahul b",
+          "a_dob": "2017-10-24",
+          "b_dob": "None",
+          "a_source": "hospital",
+          "b_source": "pharmacy",
+          "score": null,
+          "noise": [
+            "old_address|char_del|initials",
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing"
+          ]
+        },
+        {
+          "a": "rahul b",
+          "b": "r banerjee",
+          "a_dob": "None",
+          "b_dob": "2017-10-24",
+          "a_source": "pharmacy",
+          "b_source": "hospital",
+          "score": null,
+          "noise": [
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing",
+            "old_address|initials|city_old_name"
+          ]
+        },
+        {
+          "a": "rahul b",
+          "b": "rahul banerjee",
+          "a_dob": "None",
+          "b_dob": "2017-10-24",
+          "a_source": "pharmacy",
+          "b_source": "clinic",
+          "score": null,
+          "noise": [
+            "old_address|initials|dob_missing|phone_missing|gender_missing|address_missing|pin_missing",
+            "old_address"
+          ]
+        },
+        {
+          "a": "anita s",
+          "b": "anita sharma",
+          "a_dob": "2017-01-26",
+          "b_dob": "None",
+          "a_source": "clinic",
+          "b_source": "pharmacy",
+          "score": null,
+          "noise": [
+            "initials|phone_missing|gender_missing",
+            "dob_missing|gender_missing|pin_missing"
+          ]
+        },
+        {
+          "a": "sneha sarma",
+          "b": "s sneha",
+          "a_dob": "1989-06-05",
+          "b_dob": "None",
+          "a_source": "lab",
+          "b_source": "lab",
+          "score": null,
+          "noise": [
+            "translit|phone_missing|address_missing",
+            "char_del|dob_missing|pin_missing"
+          ]
+        }
+      ]
+    },
+    "cluster_sizes": {
+      "predicted": {
+        "1": 6290,
+        "2": 4078,
+        "3": 2520,
+        "4": 1538,
+        "5": 928,
+        "6": 540,
+        "7": 318,
+        "8": 200,
+        "9": 119,
+        "10": 171,
+        "11": 18
+      },
+      "true": {
+        "1": 5875,
+        "2": 4172,
+        "3": 2571,
+        "4": 1550,
+        "5": 939,
+        "6": 547,
+        "7": 314,
+        "8": 196,
+        "9": 118,
+        "10": 173,
+        "11": 16
+      }
+    },
+    "review_queue": 1884
+  }
+}

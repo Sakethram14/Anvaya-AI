@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: anvaya
+          POSTGRES_PASSWORD: anvaya
+          POSTGRES_DB: anvaya
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U anvaya" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://anvaya:anvaya@localhost:5432/anvaya
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src app scripts tests
+      - run: python -m src.db.migrate
+      - run: python -m pytest

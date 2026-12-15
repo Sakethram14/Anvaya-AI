@@ -1,0 +1,68 @@
+# One command:  GIT_SHA=$(git rev-parse HEAD) docker compose up --build
+#   db   -> PostgreSQL 16 (pg_trgm ships with the official image)
+#   init -> migrations, data generation (manifest-checked), bulk load + entities,
+#           late batch through the incremental DB path, query-plan benchmark
+#   api  -> starts once init has finished: http://localhost:8000/docs
+#   web  -> the reviewer console: http://localhost:8080 (forwards API calls to api)
+x-app: &app
+  build:
+    context: .
+    args:
+      GIT_SHA: ${GIT_SHA:-unknown}
+  image: anvaya-ai:latest
+  environment:
+    DATABASE_URL: postgresql://${POSTGRES_USER:-anvaya}:${POSTGRES_PASSWORD:-anvaya}@db:5432/${POSTGRES_DB:-anvaya}
+    GIT_SHA: ${GIT_SHA:-unknown}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-anvaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-anvaya}
+      POSTGRES_DB: ${POSTGRES_DB:-anvaya}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  init:
+    <<: *app
+    command: ["python", "-m", "scripts.run_all"]
+    user: root   # writes generated data and reports into the bind mounts
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "8000:8000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: ./frontend
+    image: anvaya-web:latest
+    ports:
+      - "8080:80"
+    # no depends_on: the console starts at once and says "API is starting" until api is up
+    restart: unless-stopped
+
+volumes:
+  pgdata:

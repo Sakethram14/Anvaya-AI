@@ -1,0 +1,10 @@
+{
+  "late_records": 4284,
+  "seconds": 69.17,
+  "ms_per_record": 16.15,
+  "actions": {
+    "attach": 3618,
+    "new_entity": 666
+  },
+  "agreement_with_offline_incremental": 0.9932
+}

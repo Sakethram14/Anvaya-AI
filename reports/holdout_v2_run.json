@@ -1,0 +1,28 @@
+{
+  "set": "holdout",
+  "model_version": "lgbm_v2",
+  "t_merge": 0.65,
+  "t_review": 0.05,
+  "records": 41000,
+  "base_records": 36900,
+  "late_records": 4100,
+  "batch_seconds": 32.45,
+  "incremental_seconds": 27.85,
+  "incremental_ms_per_record": 6.79,
+  "full_rerun_seconds": 34.7,
+  "late_actions": {
+    "attach": 3491,
+    "new_entity": 609
+  },
+  "review_queue": 1155,
+  "review_queue_share": 0.0282,
+  "blocking": {
+    "records": 36900,
+    "key_rows": 292638,
+    "oversized_blocks": 648,
+    "refined_sub_blocks": 371,
+    "pairs": 792747,
+    "all_pairs": 680786550,
+    "reduction_ratio": 0.9988355425059441
+  }
+}
