@@ -497,7 +497,7 @@ All limitations and next steps: [docs/limitations.md](docs/limitations.md).
 
 | Member | GitHub | Owned |
 |---|---|---|
-| Sakethram14 | [Sakethram14](https://github.com/Sakethram14) | Python backend: matching engine (data generator, adapters, normalisation, blocking, features, models, resolution), training and evaluation, PostgreSQL store and migrations, FastAPI service, backend tests |
+| Saketh Ram Sandepudi | [Sakethram14](https://github.com/Sakethram14) | Python backend: matching engine (data generator, adapters, normalisation, blocking, features, models, resolution), training and evaluation, PostgreSQL store and migrations, FastAPI service, backend tests |
 | Vuppala Shasank | [VuppalaShasank](https://github.com/VuppalaShasank) | Reviewer console (React), Docker and CI, documentation, holdout and v1 result evidence |
 
 ## Documentation
