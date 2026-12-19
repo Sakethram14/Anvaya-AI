@@ -5,7 +5,6 @@
 | Tool | Used for |
 |---|---|
 | Claude (Anthropic), as a coding agent | Drafting modules, tests and documentation from our implementation plan; running the pipeline and reading its outputs |
-| _Each member: list any other AI tools you used (Copilot, ChatGPT, Cursor, …) and for what. Delete this row if none._ | |
 
 How we worked: we split the plan into modules with fixed interfaces and let the agent draft each one. We then ran it end to end, checked its numbers against the evaluation scripts, the database constraints and the tests, and changed the design where the evidence disagreed with the plan. Every member reviewed and owns the modules listed under their name in the README.
 
